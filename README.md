@@ -1,5 +1,7 @@
 # Lead Triage Agent
 
+[![CI](https://github.com/grishmaaa/lead-triage-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/grishmaaa/lead-triage-agent/actions/workflows/ci.yml)
+
 An AI agent that reads incoming business enquiries (website forms, emails),
 sorts each lead by type and priority, logs it, and drafts a reply for the
 owner to review — the single most requested automation on Upwork
