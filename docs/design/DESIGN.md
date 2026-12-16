@@ -13,6 +13,7 @@ undecided items become provisional assumptions with owners and building starts.
 | A4 | Architecture: components, four seams, technology decisions, logging policy | Assistant drafted → ChatGPT reviewed separately → Grishma decided; compared 2026-12-16 | Full resolution recorded in A4 | D7 logged below; R1 refinement; consistency correction (outcome retained) | M1 verification items (Grishma): constrained decoding + GGUF benchmark | A4 |
 | A5 | Agent design: call inventory, semantic assessment contract, budgets, failure paths | Assistant drafted → ChatGPT reviewed separately → Grishma decided; compared 2026-12-17 | Full resolution recorded in A5 | C3, C4, C5 logged below; E1–E4 resolved | M1 provisional items (Grishma): token caps, timeouts, cost numbers | A5 |
 | A6 | Verification & eval: frame, golden set, modes/cadence, layer tests, metrics, claims | Grishma framed → assistant drafted → ChatGPT reviewed → Grishma confirmed F1–F4 as a package; compared 2026-12-17 | Full resolution recorded in A6 | Zero disagreements this round; R2 refinement + A6-P1..P3 revisions logged | A6-P1..P3 (Grishma, revisions in A6) | A6 |
+| A7 | Implementation plan: milestones, learning split, Docker packaging, timeline | ChatGPT proposed starting position → assistant reviewed → Grishma refined (Docker) → approved 2026-12-17 | Full resolution recorded in A7 | D8 logged below; two assistant refinements accepted (slim image, CI fixture eval inside built image) | Planning capacity assumption (Grishma, correct if schedule changes) | A7 |
 
 ## Disagreements that changed a decision
 
@@ -23,6 +24,7 @@ undecided items become provisional assumptions with owners and building starts.
 | D3 | State model | (raised during comparison) Run outcomes and lead verdicts must be separate fields | Single status list mixing both | **Assistant won.** `outcome` (run-level) and `verdict` (lead-level) are two fields; a run returning an outcome error is not an eval accuracy data point. |
 | D4 | Cloud cost target vs local-first | Flagged contradiction: $0.02/run cloud target but no PII to cloud in demos | Proposed $0.02 cloud target | **Both.** Target kept, scoped explicitly: applies to synthetic-data runs only (A2 R-NF3). |
 | D7 | PII in local logs | Assistant: allow + document (logs never leave the machine) | ChatGPT: redact by default even locally (logs escape via git, screenshots, backups) | **ChatGPT won.** Redact by default, allowlist-based logging (A4 Seam 4). Personal values + conversation text never in ordinary logs; debugging = explicit temporary access to source. |
+| D8 | Docker packaging | ChatGPT's initial A7 position: defer to v0.3 candidate | Grishma challenged ("wouldn't that be easier for project checkers?") → ChatGPT revised: Docker is a v0.2 deliverable (fixture mode needs no GPU; weights not bundled) | **Grishma's challenge won, revision accepted** with two assistant refinements: slim base image; CI runs fixture eval inside the built image (A7 D8). Recorded as a decision, not silent drift. |
 
 ## Refinements to earlier decisions
 
