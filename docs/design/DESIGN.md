@@ -63,6 +63,50 @@ failures can cascade; "exactly one layer" replaced; see A5 and A6)*:
    evaluator → expected verdict (fixture replay, no model)
 4. End-to-end — actual model outputs through the whole pipeline
 
+## M0 verification notes & status (2026-12-17)
+
+### A-P1 constrained-decoding verification — DONE (partial)
+
+Tested against the live local llama-server (`http://127.0.0.1:8080/v1`,
+model `qwen4-35b-a3b`), 2026-12-17:
+
+- `response_format: {"type": "json_schema", ...}` is **accepted** by the
+  installed server; with an adequate token budget the output is valid,
+  schema-conforming JSON (`finish_reason: stop`, enum-respecting values).
+- **Finding 1 — reasoning-token overhead:** the model is a reasoning model.
+  A 43-token prompt consumed **839 completion tokens** (mostly
+  `reasoning_content`) before emitting ~60 tokens of actual JSON.
+  Consequence: A5 §7 token budgets, the $0.02/run target (A2 R-NF3), and
+  cassette sizes must account for reasoning overhead. Provisional numbers
+  stay provisional until measured properly in M0 step 7.
+- **Finding 2 — latency risk:** the same call ran well beyond 60 s at
+  max_tokens=2000. The P95 ≤ 60 s target (R-NF1 / A-P1) may need revision —
+  per the claim-gating rule (F1), no README numbers until measured.
+
+### M0 status — NOT STARTED (next session begins here)
+
+Planned steps (agreed 2026-12-17, ASSIST milestone — Grishma inspects and
+must explain every line; she types none):
+
+0. Persist these findings — **DONE** (this section).
+1. Inventory v0.1 repo contents (read-only).
+2. `pyproject.toml`: metadata, deps, dev deps, `[tool.ruff]`, `[tool.mypy]`
+   strict. Replaces requirements.txt.
+3. `Makefile`: `make check` = ruff → mypy → pytest; `make eval` placeholder
+   until M1 fixture eval.
+4. CI rework: `make check` only; no live-eval job (hosted runners cannot
+   reach the local llama-server — F3 constraint).
+5. `.env.example` update for the LLM boundary (A4 Seam 2).
+6. Make v0.1 code pass the new gates: print()→logging, bare excepts,
+   annotations. Mechanical only; behavior unchanged; tests stay green.
+7. Hardware verification (remaining): inspect llama-server launch flags /
+   offload config; measure reasoning-token overhead + latency on a
+   representative extraction-shaped call; feed A5 §7 budgets.
+8. One green commit: tests + typecheck + lint + docs, pushed.
+
+M0 completion condition: clean install → `make check` green in CI; A-P1
+answered with measurements.
+
 ## Resolutions (A6, 2026-12-17 — confirmed by Grishma as a package)
 
 | ID | Decision | Resolution |
